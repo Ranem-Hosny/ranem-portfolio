@@ -15,7 +15,7 @@
   --border-strong: rgba(23, 25, 28, 0.16);
   --ink: #17191c;
   --muted: #5e636a;
-  --faint: #8d9298;
+  --faint: #686d74; /* ≥4.5:1 on --bg and white, still a step below --muted */
   --accent: #3f7d5e;
   --accent-rgb: 63 125 94;
   --accent-2: var(--accent);
@@ -36,7 +36,7 @@ html.dark {
   --border-strong: rgba(255, 255, 255, 0.13);
   --ink: #ecedea;
   --muted: #8f948f;
-  --faint: #5f6460;
+  --faint: #808581; /* ≥4.5:1 on --bg and --surface-solid, still a step below --muted */
   --accent: #7fb89a;
   --accent-rgb: 127 184 154;
   --accent-2: var(--accent);
@@ -256,19 +256,5 @@ html[dir='rtl'] [class*='tracking-'] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* ── Work section: the phone scales with the section height on desktop ── */
-.phone-fit {
-  width: 13.5rem;
-}
-@media (min-width: 1024px) {
-  .work-stage {
-    container-type: size;
-  }
-  .phone-fit {
-    /* screen is 9:19.5, plus 20px of bezel on each axis */
-    width: min(20rem, calc((100cqh - 20px) * 9 / 19.5 + 20px));
   }
 }

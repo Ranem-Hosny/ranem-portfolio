@@ -51,10 +51,9 @@ export const profile = {
   },
 }
 
-// Small headline stats shown in the Hero
+// Background facts, shown in one line under the services
 export const stats = [
   { value: '3+', label: 'Years of experience', labelAr: 'سنوات خبرة' },
-  { value: '10+', label: 'Projects built', labelAr: 'مشروع منفّذ' },
   { value: '3', label: 'Companies', labelAr: 'شركات' },
   { value: '2', label: 'Scholarships', labelAr: 'منح تقنية' },
 ]

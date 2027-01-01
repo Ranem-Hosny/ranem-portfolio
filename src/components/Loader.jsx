@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '../data/profile'
 import { useLang } from '../context/LanguageContext'
@@ -11,23 +11,25 @@ export default function Loader({ onDone }) {
   const [progress, setProgress] = useState(0)
   const { t, pick } = useLang()
 
+  // Keep the latest callback without restarting the count when the parent re-renders
+  const doneRef = useRef(onDone)
+  doneRef.current = onDone
+
   useEffect(() => {
-    let value = 0
+    // Time-based count (~0.8s, ease-out) so it finishes on schedule even if timers run late
+    const DURATION = 800
+    const startedAt = performance.now()
+    let timer
     const tick = () => {
-      // ease the count: fast start, slow finish
-      value += Math.max(1, Math.round((100 - value) * 0.16))
-      if (value >= 100) {
-        value = 100
-        setProgress(100)
-        setTimeout(onDone, 300)
-        return
-      }
+      const p = Math.min(1, (performance.now() - startedAt) / DURATION)
+      const value = Math.round((1 - Math.pow(1 - p, 3)) * 100)
       setProgress(value)
-      setTimeout(tick, 40)
+      if (p < 1) timer = setTimeout(tick, 30)
+      else timer = setTimeout(() => doneRef.current(), 150)
     }
-    const start = setTimeout(tick, 120)
-    return () => clearTimeout(start)
-  }, [onDone])
+    timer = setTimeout(tick, 30)
+    return () => clearTimeout(timer)
+  }, [])
 
   const lines = t('loader')
 
@@ -35,7 +37,7 @@ export default function Loader({ onDone }) {
     <motion.div
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-bg"
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: 0.35 }}
     >
       {/* ambient glow */}
 

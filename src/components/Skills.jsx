@@ -1,126 +1,60 @@
-import { motion } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import { skills } from '../data/skills'
 import SectionHeading from './ui/SectionHeading'
+import Reveal from './ui/Reveal'
 import TechIcon from './ui/TechIcon'
 import { useLang } from '../context/LanguageContext'
 
-/* Extra concepts that scroll past in the marquee strip below the skill list */
-const KEYWORDS = [
-  'Authentication',
-  'Responsive Design',
-  'SEO Optimization',
-  'Git',
-  'GitHub',
-  'REST APIs',
-  'Performance',
-  'Accessibility (a11y)',
-  'Clean Code',
-  'Component Architecture',
-  'Design Systems',
-  'Vibe Coding',
-  'Cross-Browser',
-  'Mobile-First',
-]
+const REACH = 170 // px around the pointer in which logos grow
 
-/* One skill row: icon + name + thin animated bar + percentage */
-function SkillRow({ skill, index }) {
-  const { pick } = useLang()
+/* A bare logo with its name. It swells as the pointer gets near, like icons in a dock. */
+function Skill({ skill, pointerX }) {
+  const ref = useRef(null)
+  const target = useTransform(pointerX, (x) => {
+    if (x === null || !ref.current) return 1
+    const box = ref.current.getBoundingClientRect()
+    const near = Math.max(0, 1 - Math.abs(x - (box.left + box.width / 2)) / REACH)
+    return 1 + 0.5 * near * near
+  })
+  const scale = useSpring(target, { stiffness: 320, damping: 26, mass: 0.4 })
+
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -18 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.55, delay: (index % 5) * 0.05, ease: [0.22, 1, 0.36, 1] }}
-      className="group"
-    >
-      {/* top line: icon + name + percentage */}
-      <div className="mb-2 flex items-center gap-3">
-        <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-bg-soft transition-transform duration-300 group-hover:scale-110"
-        >
-          <TechIcon icon={skill.icon} className="h-6 w-6" />
-        </span>
-
-        <div className="min-w-0 flex-1">
-          <div className="truncate font-bold text-ink">{skill.name}</div>
-          <div className="font-mono text-[0.62rem] uppercase tracking-wider text-faint">
-            {pick(skill, 'category')}
-          </div>
-        </div>
-
-        <span
-          className="font-mono text-sm font-bold tabular-nums"
-          style={{ color: 'var(--ink)' }}
-        >
-          {skill.level}
-          <span className="text-xs text-faint">%</span>
-        </span>
-      </div>
-
-      {/* animated bar */}
-      <div className="h-[5px] overflow-hidden rounded-full bg-line">
-        <motion.div
-          className="h-full rounded-full"
-          style={{ background: 'var(--accent)' }}
-          initial={{ width: 0 }}
-          whileInView={{ width: `${skill.level}%` }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.15, delay: 0.2 + (index % 5) * 0.05, ease: 'easeOut' }}
-        />
-      </div>
-    </motion.div>
+    <li ref={ref} className="flex flex-col items-center gap-3">
+      <motion.span style={{ scale }} className="block origin-bottom">
+        <TechIcon icon={skill.icon} className="h-10 w-10 lg:h-12 lg:w-12" />
+      </motion.span>
+      <span dir="ltr" className="whitespace-nowrap text-xs font-semibold text-muted sm:text-sm">
+        {skill.name}
+      </span>
+    </li>
   )
 }
 
 export default function Skills() {
   const { t } = useLang()
+  const reduce = useReducedMotion()
+  const pointerX = useMotionValue(null)
+
   return (
-    <section id="skills" className="relative py-24 sm:py-32">
-
+    <section id="skills" className="relative py-14 sm:py-16">
       <div className="mx-auto max-w-[84rem] px-6 lg:px-10">
-        <SectionHeading
-          index="// 02"
-          kicker={t('skills.kicker')}
-          title={t('skills.title')}
-          accent={t('skills.accent')}
-          lead={t('skills.lead')}
-        />
+        <SectionHeading index="// 02" kicker={t('skills.kicker')} title={t('skills.title')} accent={t('skills.accent')} />
 
-        {/* skill rows, 2 columns on lg */}
-        <div className="mt-14 rounded-2xl border border-line bg-bg-soft/40 p-6 sm:p-8">
-          <div className="grid gap-x-12 gap-y-6 lg:grid-cols-2">
-            {skills.map((skill, i) => (
-              <SkillRow key={skill.name} skill={skill} index={i} />
+        <Reveal className="mt-12">
+          <ul
+            onPointerMove={(e) => {
+              // only the single desktop row behaves as a dock
+              if (!reduce && e.pointerType === 'mouse' && window.innerWidth >= 1024) pointerX.set(e.clientX)
+            }}
+            onPointerLeave={() => pointerX.set(null)}
+            className="grid grid-cols-4 gap-y-9 sm:grid-cols-6 lg:grid-cols-12"
+          >
+            {skills.map((s) => (
+              <Skill key={s.name} skill={s} pointerX={pointerX} />
             ))}
-          </div>
-        </div>
-      </div>
-
-      {/* ── Full-width horizontal marquee of extra concepts ── */}
-      <div dir="ltr" className="relative mt-16 overflow-hidden border-y border-line bg-bg-soft/30 py-5">
-        {/* edge fades */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-bg to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-bg to-transparent" />
-
-        <div className="flex w-max animate-marquee gap-10">
-          {[...Array(2)].map((_, dup) => (
-            <div
-              key={dup}
-              className="flex shrink-0 items-center gap-10 font-mono text-base text-muted"
-              aria-hidden={dup === 1 ? true : undefined}
-            >
-              {KEYWORDS.map((kw, i) => (
-                <span
-                  key={`${dup}-${i}`}
-                  className="flex items-center gap-3 whitespace-nowrap"
-                >
-                  <span className="text-accent">◆</span>
-                  {kw}
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
+          </ul>
+        </Reveal>
       </div>
     </section>
   )

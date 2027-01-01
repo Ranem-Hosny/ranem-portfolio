@@ -10,11 +10,33 @@ import Hero from './components/Hero'
 import About from './components/About'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
+import Apps from './components/Apps'
+import Stores from './components/Stores'
+import UiDesign from './components/UiDesign'
+import Seo from './components/Seo'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
+// The boot loader plays once per browser session; reloads and return visits go straight to the site
+const BOOT_KEY = 'boot-seen'
+const seenBoot = () => {
+  try {
+    return sessionStorage.getItem(BOOT_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
 export default function App() {
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(() => !seenBoot())
+  const finishLoading = () => {
+    try {
+      sessionStorage.setItem(BOOT_KEY, '1')
+    } catch {
+      /* storage blocked: the loader simply shows again next time */
+    }
+    setLoading(false)
+  }
 
   // Lock scroll while the loader is on screen
   useEffect(() => {
@@ -56,7 +78,7 @@ export default function App() {
 
       {/* boot sequence */}
       <AnimatePresence>
-        {loading && <Loader key="loader" onDone={() => setLoading(false)} />}
+        {loading && <Loader key="loader" onDone={finishLoading} />}
       </AnimatePresence>
 
       {/* site */}
@@ -70,7 +92,14 @@ export default function App() {
           <Hero start={!loading} />
           <About />
           <Skills />
-          <Projects />
+          {/* the work, one section per kind */}
+          <div id="work">
+            <Projects />
+            <UiDesign />
+            <Stores />
+            <Apps />
+            <Seo />
+          </div>
           <Contact />
         </main>
         <Footer />
