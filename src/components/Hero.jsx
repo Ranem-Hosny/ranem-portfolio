@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
-import { profile, stats } from '../data/profile'
+import { profile } from '../data/profile'
 import { useTypewriter } from '../hooks/useTypewriter'
+import Services from './Services'
 import MagneticButton from './ui/MagneticButton'
 import { smoothScrollTo } from '../utils/scroll'
 import { useLang } from '../context/LanguageContext'
@@ -102,20 +103,14 @@ export default function Hero({ start }) {
         </motion.div>
       </section>
 
-      {/* ── Stats card overlapping the bottom edge of the hero ── */}
+      {/* ── Services and background, overlapping the bottom edge of the hero ── */}
       <div className="relative z-10 mx-auto -mt-20 max-w-[84rem] px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={start ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="glass grid grid-cols-2 gap-y-6 rounded-3xl border-line-strong px-4 py-7 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] sm:grid-cols-4 sm:gap-y-0 sm:[&>*+*]:border-s sm:[&>*+*]:border-line"
         >
-          {stats.map((s) => (
-            <div key={s.value + s.label} className="px-4 text-center">
-              <div className="text-3xl font-extrabold text-gradient-soft sm:text-4xl">{s.value}</div>
-              <div className="mt-1.5 text-xs text-faint sm:text-sm">{pick(s, 'label')}</div>
-            </div>
-          ))}
+          <Services />
         </motion.div>
       </div>
     </>

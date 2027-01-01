@@ -67,11 +67,11 @@ function ProgramCard({ program, index, last }) {
       </span>
 
       <div className="glass rounded-2xl border-line p-5 transition-colors duration-300 hover:border-line-strong">
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 sm:flex-nowrap">
           <div className="flex min-w-0 items-center gap-3">
             {program.logo && (
               <span className="flex h-16 shrink-0 items-center justify-center rounded-xl bg-white px-2.5 shadow-sm">
-                <img src={program.logo} alt={`${program.org} ${t('about.logo')}`} className="h-12 w-auto max-w-[10rem] object-contain" />
+                <img src={program.logo} alt={`${program.org} ${t('about.logo')}`} className="h-12 w-auto max-w-[5.5rem] object-contain sm:max-w-[10rem]" />
               </span>
             )}
             <span className="text-base font-extrabold leading-snug tracking-tight text-gradient-soft">
@@ -97,7 +97,7 @@ export default function About() {
   })
 
   return (
-    <section id="about" className="relative py-24 sm:py-32">
+    <section id="about" className="relative py-14 sm:py-16">
 
       <div className="mx-auto max-w-[84rem] px-6 lg:px-10">
         <SectionHeading
@@ -108,7 +108,7 @@ export default function About() {
           lead={t('about.lead')}
         />
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="mt-14 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-14">
           {/* ── bio + quick facts ── */}
           <div>
             <Reveal>

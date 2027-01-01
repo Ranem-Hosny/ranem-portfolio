@@ -42,21 +42,8 @@ export default {
         'spin-slow': 'spin 14s linear infinite',
         shimmer: 'shimmer 3.5s linear infinite',
         'pulse-soft': 'pulseSoft 2.6s ease-in-out infinite',
-        marquee: 'marquee 38s linear infinite',
-        'phone-pan': 'phonePan 7s ease-in-out infinite alternate',
-        'seg-fill': 'segFill 3s linear forwards',
       },
       keyframes: {
-        // Fills the active project segment while autoplay counts down
-        segFill: {
-          '0%': { transform: 'scaleX(0)' },
-          '100%': { transform: 'scaleX(1)' },
-        },
-        // Sweeps a cropped screenshot side to side inside the phone frame
-        phonePan: {
-          '0%': { objectPosition: '0% top' },
-          '100%': { objectPosition: '100% top' },
-        },
         blob1: {
           '0%,100%': { transform: 'translate(0,0) scale(1)' },
           '33%': { transform: 'translate(60px,-50px) scale(1.12)' },
@@ -86,10 +73,6 @@ export default {
         pulseSoft: {
           '0%,100%': { opacity: '1', transform: 'scale(1)' },
           '50%': { opacity: '0.4', transform: 'scale(0.82)' },
-        },
-        marquee: {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(-50%)' },
         },
       },
     },

@@ -132,11 +132,11 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32">
+    <section id="contact" className="relative py-14 sm:py-16">
 
       <div className="mx-auto max-w-[84rem] px-6 lg:px-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <SectionHeading index="// 04" kicker={c.kicker} title={c.title} accent={c.accent} />
+          <SectionHeading index="// 08" kicker={c.kicker} title={c.title} accent={c.accent} />
           <Reveal delay={0.1}>
             <p className="max-w-sm leading-relaxed text-muted lg:mb-10">
               {c.intro} <span className="font-semibold text-ink">{c.introStrong}</span>

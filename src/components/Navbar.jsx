@@ -107,7 +107,7 @@ export default function Navbar() {
         </a>
 
         {/* desktop links */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-1 lg:flex">
           {LINKS.map((link) => (
             <li key={link.id}>
               <a
@@ -145,7 +145,7 @@ export default function Navbar() {
           <button
             onClick={() => setOpen((o) => !o)}
             aria-label={t('nav.menu')}
-            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-lg border border-line-strong md:hidden"
+            className="flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-lg border border-line-strong lg:hidden"
           >
             <motion.span animate={{ rotate: open ? 45 : 0, y: open ? 4 : 0 }} className="h-0.5 w-4 bg-ink" />
             <motion.span animate={{ opacity: open ? 0 : 1 }} className="h-0.5 w-4 bg-ink" />
@@ -161,7 +161,7 @@ export default function Navbar() {
             initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
-            className="glass absolute top-[72px] left-4 right-4 rounded-2xl border-line-strong p-3 md:hidden"
+            className="glass absolute top-[72px] left-4 right-4 rounded-2xl border-line-strong p-3 lg:hidden"
           >
             {LINKS.map((link, i) => (
               <motion.li
